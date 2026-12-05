@@ -1,4 +1,7 @@
 # Older changes
+## 1.2.0 (2020-01-23)
+* (bluefox) Refactoring
+
 ## 1.1.2 (2019-08-28)
 * (Arne Stenmanns) user enabled paringmode
 * (bowao) fixes for measured value of the wallthermostat

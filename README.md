@@ -44,7 +44,7 @@ could not be sent meanwhile stay in the queue and are transmitted once the CUL i
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.0 (2026-12-05)
 * (copilot) Adapter requires node.js >= 22.19.0 now
 * (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
 
@@ -72,9 +72,6 @@ could not be sent meanwhile stay in the queue and are transmitted once the CUL i
 ### 1.3.0 (2020-05-12)
 * (Apollon77) Support nodejs 12+14
 * (Apollon77) Prevent warnings in js-controller 3
-
-### 1.2.0 (2020-01-23)
-* (bluefox) Refactoring
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

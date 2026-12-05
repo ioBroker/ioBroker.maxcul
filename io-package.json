@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "maxcul",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "news": {
+      "2.2.0": {
+        "en": "Adapter requires node.js >= 22.19.0 now\nThe used serial port is reported to js-controller 8, which warns when a port is used twice",
+        "de": "Adapter benötigt jetzt node.js >= 22.19.0\nDer benutzte serielle Port wird an js-controller 8 gemeldet, der warnt, wenn ein Port doppelt benutzt wird",
+        "ru": "Теперь для адаптера требуется node.js >= 22.19.0\nОб используемом последовательном порте сообщается в js-controller 8, который предупреждает, если порт используется дважды",
+        "pt": "O adaptador agora exige node.js >= 22.19.0\nA porta serial usada é relatada ao js-controller 8, que avisa quando uma porta é usada duas vezes",
+        "nl": "Voor de adapter is nu node.js >= 22.19.0 nodig\nDe gebruikte seriële poort wordt gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt",
+        "fr": "Adapter nécessite node.js >= 22.19.0\nLe port série utilisé est signalé à JS-Controller 8, qui avertit en cas de double utilisation",
+        "it": "L'adattatore ora richiede node.js >= 22.19.0\nLa porta seriale usata viene segnalata a js-controller 8, che avvisa quando una porta viene usata due volte",
+        "es": "El adaptador ahora necesita node.js >= 22.19.0\nEl puerto serie utilizado se envía al js-controller 8, que avisa cuando un puerto se usa dos veces",
+        "pl": "Adapter wymaga teraz node.js >= 22.19.0\nUżywany port szeregowy jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
+        "uk": "Адаптер вимагає node.js >= 22.19.0 зараз\nВикористовуваний послідовний порт повідомляється js-controller 8, який попереджає, коли порт використовується двічі",
+        "zh-cn": "适配器现在需要 node.js >= 22.19.0\n将使用的串行端口报告给 js-controller 8，当一个端口被使用两次时，它会发出警告"
+      },
       "2.1.0": {
         "en": "Added support for CUN/CUNO devices which are connected over the network (TCP)\nThe connection is now re-established automatically if it was lost\nFixed the crash on a communication error and the missing cause in the connection error message\nThe serial port list now also offers the stable device links below `/dev/serial`, so a stick can be selected by a name which does not change after a reboot\nFixed the CI workflow, which was not triggered by pushes to the master branch\nFixed the issues reported by the repository checker",
         "de": "Unterstützung für CUN/CUNO-Geräte hinzugefügt, die über das Netzwerk (TCP) verbunden sind.\nDie Verbindung wird nun automatisch wiederhergestellt, falls sie unterbrochen wurde.\nDer Absturz aufgrund eines Kommunikationsfehlers und die fehlende Ursache in der Verbindungsfehlermeldung wurden behoben.\nDie Liste der seriellen Schnittstellen bietet nun auch die stabilen Gerätelinks unterhalb von `/dev/serial`, sodass ein Stick anhand eines Namens ausgewählt werden kann, der sich auch nach einem Neustart nicht ändert.\nDer CI-Workflow wurde korrigiert, der durch Push-Vorgänge in den Master-Branch nicht ausgelöst wurde.\nDie vom Repository-Prüfer gemeldeten Probleme wurden behoben.",
