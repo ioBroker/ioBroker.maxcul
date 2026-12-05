@@ -73,6 +73,8 @@ function pad2(value: string): string {
 
 /** Events emitted by the MAX! driver */
 export interface MaxDriverEvents {
+    /** The serial port or the network connection to the CUL is open */
+    open: [];
     LOVF: [];
     culFirmwareVersion: [version: string];
     creditsReceived: [credits: string, credits1: string];
@@ -112,6 +114,8 @@ export class MaxDriver extends EventEmitter<MaxDriverEvents> {
         this.comLayer = new CommunicationServiceLayer(logger, connection, this.baseAddress);
 
         this.comLayer.on('culDataReceived', data => this.handleIncommingMessage(data));
+
+        this.comLayer.on('open', () => this.emit('open'));
 
         this.comLayer.on('LOVF', () => this.emit('LOVF'));
 

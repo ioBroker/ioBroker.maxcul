@@ -15,6 +15,7 @@ import { SerialPort } from 'serialport';
 
 import type { CulConnectionOptions } from './lib/communication-layer';
 import { MaxDriver } from './lib/maxcul';
+import { registerUsedResource } from './lib/usedResources';
 import type { ChannelTimer, MaxCulAdapterConfig, MaxDeviceData, MaxObject, Task } from './types';
 
 /** Week days in the order the MAX! devices expect them */
@@ -1529,6 +1530,16 @@ export class MaxCulAdapter extends Adapter {
 
         if (this.config.scanner) {
             this.thermostatTimer = setInterval(() => this.checkDevices(), 60000);
+        }
+
+        if (connection.type === 'serial') {
+            // Report the serial port to js-controller 8+, once it is open
+            max.once('open', () => {
+                void registerUsedResource(this, 'serialPort', {
+                    port: connection.port,
+                    baudRate: connection.baudrate,
+                });
+            });
         }
 
         max.on('creditsReceived', credit => {

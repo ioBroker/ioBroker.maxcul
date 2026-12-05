@@ -230,6 +230,8 @@ class TcpTransport extends CulTransport {
 /** Events emitted by the communication layer */
 export interface CommunicationServiceLayerEvents {
     error: [error: Error];
+    /** The serial port or the network connection is open */
+    open: [];
     close: [];
     /** The CUL answered the version request */
     ready: [];
@@ -395,6 +397,7 @@ export class CommunicationServiceLayer extends EventEmitter<CommunicationService
         }
 
         this.logger.info(`${this.connectionName} is open!`);
+        this.emit('open');
 
         // Wait for the version answer of the CUL, but stop waiting if the connection is gone again
         let settle: (() => void) | null = null;
