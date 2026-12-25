@@ -37,7 +37,7 @@
     "@tsconfig/node22": "^22.0.7",
     "@types/node": "^22.20.8",
     "@types/sprintf-js": "^1.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "directories": {},
   "homepage": "https://github.com/ioBroker/ioBroker.maxcul",
