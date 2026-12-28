@@ -22,6 +22,10 @@ Adapter is derived from [pimatic-maxcul](https://github.com/fbeek/pimatic-maxcul
 Before using you must first pair the devcies with ioBroker.
 E.g. for thermostats press longer the "boost" button till the countdown will start.
 
+Every device has the state `rfError` (role `indicator.reachable`) and the state `unreachable`
+(role `indicator.maintenance.unreach`). Both are `true` if the device reported a radio error.
+`unreachable` is used by the type-detector (e.g. for vis and iot) to show the online/offline status.
+
 ## Connection
 The adapter talks to a CUL running [culfw](http://culfw.de/) either over a serial port or over the network:
 
@@ -44,6 +48,9 @@ could not be sent meanwhile stay in the queue and are transmitted once the CUL i
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (GermanBluefox) Added state 'unreachable' with role indicator.maintenance.unreach (#123)
+
 ### 2.2.0 (2026-12-05)
 * (copilot) Adapter requires node.js >= 22.19.0 now
 * (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice

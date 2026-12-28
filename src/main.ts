@@ -777,6 +777,10 @@ export class MaxCulAdapter extends Adapter {
             }
             if (meta) {
                 this.tasks.push({ type: 'state', id: oid, val });
+                if (state === 'rfError') {
+                    // rfError is true on a radio error, so "unreachable" has the same value
+                    this.tasks.push({ type: 'state', id: `${channelId}.unreachable`, val: !!val });
+                }
             }
         }
 
@@ -801,6 +805,22 @@ export class MaxCulAdapter extends Adapter {
     // -----------------------------------------------------------------------------------------------
     // Object creation
     // -----------------------------------------------------------------------------------------------
+
+    /** State with role indicator.maintenance.unreach, required by type-detector next to `rfError` */
+    private getUnreachableObject(base: string, data: MaxDeviceData): MaxObject {
+        return {
+            _id: `${base}.unreachable`,
+            common: {
+                name: { en: 'Device unreachable', de: 'Gerät nicht erreichbar' },
+                type: 'boolean',
+                read: true,
+                write: false,
+                role: 'indicator.maintenance.unreach',
+            },
+            type: 'state',
+            native: data,
+        };
+    }
 
     private createThermostat(data: MaxDeviceData, prefix?: string): void {
         // comfortTemperature, ecoTemperature, minimumTemperature, maximumTemperature, offset, windowOpenTime,
@@ -901,6 +921,7 @@ export class MaxCulAdapter extends Adapter {
                 type: 'state',
                 native: data,
             },
+            this.getUnreachableObject(base, data),
             {
                 _id: `${base}.batteryLow`,
                 common: {
@@ -1271,6 +1292,7 @@ export class MaxCulAdapter extends Adapter {
                 type: 'state',
                 native: data,
             },
+            this.getUnreachableObject(base, data),
             {
                 _id: `${base}.batteryLow`,
                 common: {
@@ -1342,6 +1364,7 @@ export class MaxCulAdapter extends Adapter {
                 type: 'state',
                 native: data,
             },
+            this.getUnreachableObject(base, data),
             {
                 _id: `${base}.batteryLow`,
                 common: {
@@ -1789,6 +1812,27 @@ export class MaxCulAdapter extends Adapter {
         }, 1400);
     }
 
+    /** Create the "unreachable" state for devices which were paired with an older adapter version */
+    private createMissingUnreachableStates(): void {
+        for (const id of Object.keys(this.objects)) {
+            if (!id.endsWith('.rfError')) {
+                continue;
+            }
+            const base = id.substring(0, id.length - '.rfError'.length);
+            if (this.objects[`${base}.unreachable`]) {
+                continue;
+            }
+            this.syncObjects([this.getUnreachableObject(base, this.objects[id].native as MaxDeviceData)]);
+            void this.getForeignState(id, (_err, state) => {
+                const isStart = !this.tasks.length;
+                this.tasks.push({ type: 'state', id: `${base}.unreachable`, val: !!state?.val });
+                if (isStart) {
+                    this.processTasks();
+                }
+            });
+        }
+    }
+
     private main(): void {
         if (this.config.scanner === undefined) {
             this.config.scanner = 10;
@@ -1816,6 +1860,7 @@ export class MaxCulAdapter extends Adapter {
                                 this.devices[obj.native.src] = obj;
                             }
                         }
+                        this.createMissingUnreachableStates();
                         this.connect();
                         this.subscribeStates('*');
                     },
