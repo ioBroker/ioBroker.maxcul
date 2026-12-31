@@ -79,4 +79,4 @@ could not be sent meanwhile stay in the queue and are transmitted once the CUL i
 
 [Licensed under GPLv2](LICENSE)
 
-Copyright (c) 2017-2026 bluefox <dogafox@gmail.com>
+Copyright (c) 2017-2027 bluefox <dogafox@gmail.com>
